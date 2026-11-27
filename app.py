@@ -28,6 +28,9 @@ MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Sept
 def mxn(n):
     return f'${float(n):,.2f} MXN'
 
+def mxn_millones(n):
+    return f'${float(n) / 1_000_000:,.2f} M'
+
 @st.cache_data(show_spinner='Leyendo información mensual y cartera del Excel...')
 def datos_excel(blob: bytes):
     sheets = {}
@@ -71,42 +74,54 @@ def datos_excel(blob: bytes):
 
 st.set_page_config(page_title='HipotecaBot | Atención de pagos',page_icon='🏠',layout='wide',initial_sidebar_state='expanded')
 st.markdown("""<style>
-:root{--vino:#70243D;--vino-oscuro:#4d1b31;--crema:#FBF7F1;--oro:#C29A63}
-[data-testid="stAppViewContainer"]{background:var(--crema)}
-[data-testid="stSidebar"]{background:#F4E9E8;border-right:2px solid #e9d3d5}
+/* Los fondos y textos nativos siguen el tema activo de Streamlit. */
+.stApp {
+    --hb-vino: #70243D;
+    --hb-text: var(--text-color, inherit);
+    --hb-surface: var(--secondary-background-color, transparent);
+    --hb-border: rgba(128,128,128,.32);
+}
 .block-container{max-width:1180px;padding-top:1.25rem;padding-bottom:3rem}
-h1,h2,h3{color:var(--vino-oscuro)!important;letter-spacing:-.02em}
+[data-testid="stSidebar"]{border-right:1px solid var(--hb-border)}
+h1,h2,h3{letter-spacing:-.02em}
 p,li,label{font-size:1.06rem;line-height:1.65}
-[data-testid="stMetric"]{padding:20px;border:1px solid #ecd8d4;border-radius:18px;background:#fff}
-.stButton>button[kind="primary"],button[data-testid="stBaseButton-primary"]{background:var(--vino)!important;border-color:var(--vino)!important;color:white!important}
+[data-testid="stMetric"]{
+    padding:16px;border:1px solid var(--hb-border);border-radius:18px;
+    background:var(--hb-surface);color:inherit;min-width:0;
+}
+[data-testid="stMetricValue"], [data-testid="stMetricValue"] > div{
+    font-size:clamp(1.05rem,1.65vw,1.75rem)!important;
+    white-space:normal!important;overflow-wrap:anywhere!important;
+    overflow:visible!important;text-overflow:clip!important;
+}
+[data-testid="stMetricLabel"]{white-space:normal!important;}
+.stButton>button[kind="primary"],button[data-testid="stBaseButton-primary"]{
+    background:var(--hb-vino)!important;border-color:var(--hb-vino)!important;color:white!important;
+}
 .stButton button,.stDownloadButton button{min-height:3.1rem;border-radius:12px;font-size:1.05rem;font-weight:600}
-[data-testid="stChatMessage"]{border:1px solid #f0dfe0;border-radius:16px;background:#fff}
 [data-testid="stAlert"]{border-radius:14px}
 input,textarea{font-size:1.06rem!important}
 .hero{background:linear-gradient(125deg,#5b1d35,#862f4b);border-radius:22px;padding:28px;color:#fff!important;margin-bottom:18px}
 .hero h1,.hero p{color:#fff!important;margin:0}
 .hero p{margin-top:8px;font-size:1.1rem}
-.help-card{padding:18px;background:#fff;border:1px solid #eadbd7;border-radius:16px;margin-bottom:12px}
-.help-card strong{color:#692239}
-small,.caption{color:#6a5960}
-/* Accesibilidad: pestañas legibles, elementos amplios y alto contraste. */
+.help-card,.login-panel,.user-greeting{
+    background:var(--hb-surface);border:1px solid var(--hb-border);color:inherit;
+}
+.help-card{padding:18px;border-radius:16px;margin-bottom:12px}
+.help-card strong{color:inherit}
 button[data-baseweb="tab"]{font-size:1.03rem!important;font-weight:650!important;min-height:3.2rem;padding:0.65rem 1.1rem!important}
-button[data-baseweb="tab"][aria-selected="true"]{color:#70243D!important;border-bottom:3px solid #70243D!important}
 [data-testid="stTextInput"] input{min-height:3.2rem}
-.user-greeting{background:#fff;border:1px solid #e9d5d8;border-left:5px solid #70243D;padding:13px 19px;border-radius:13px;margin:10px 0 16px}
-.login-panel{padding:28px;background:#fff;border:1px solid #eadbd7;border-radius:20px;margin-top:26px}
-
-/* Chat de lectura cómoda: mensajes diferenciados y entrada al pie como ChatGPT. */
-.chat-title {text-align:center;padding:1.3rem 0 .5rem;}
-.chat-title h2 {margin:0;color:#572039!important;font-size:2rem;}
-.chat-title p {color:#705e63;margin:.3rem 0 0;}
-[data-testid="stChatMessage"] {max-width:850px;margin-left:auto;margin-right:auto;border:none!important;background:transparent!important;padding:1rem .5rem!important;box-shadow:none!important;}
-[data-testid="stChatMessage"] [data-testid="stMarkdownContainer"] {font-size:1.04rem;line-height:1.7;}
-[data-testid="stChatMessage"] [data-testid="stChatMessageContent"] {padding:12px 16px;border-radius:18px;background:#fff;border:1px solid #eddcdb;}
-[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) [data-testid="stChatMessageContent"] {background:#f0dfe4;border-color:#e1c4cf;}
-[data-testid="stChatInput"] {max-width:850px;margin-left:auto;margin-right:auto;}
-[data-testid="stChatInput"] textarea {background:white!important;border-radius:16px!important;font-size:1.06rem!important;min-height:48px;}
-[data-testid="stChatInput"] button {color:#70243D!important;}
+.user-greeting{border-left:5px solid #A65E80;padding:13px 19px;border-radius:13px;margin:10px 0 16px}
+.login-panel{padding:28px;border-radius:20px;margin-top:26px}
+.chat-title{text-align:center;padding:1.3rem 0 .5rem}
+.chat-title h2{margin:0;font-size:2rem}
+.chat-title p{margin:.3rem 0 0}
+[data-testid="stChatMessage"]{max-width:850px;margin-left:auto;margin-right:auto;border:none!important;background:transparent!important;padding:1rem .5rem!important;box-shadow:none!important}
+[data-testid="stChatMessage"] [data-testid="stMarkdownContainer"]{font-size:1.04rem;line-height:1.7}
+[data-testid="stChatMessage"] [data-testid="stChatMessageContent"]{padding:12px 16px;border-radius:18px;background:var(--hb-surface);border:1px solid var(--hb-border)}
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) [data-testid="stChatMessageContent"]{background:rgba(166,94,128,.13);border-color:rgba(166,94,128,.45)}
+[data-testid="stChatInput"]{max-width:850px;margin-left:auto;margin-right:auto}
+[data-testid="stChatInput"] textarea{border-radius:16px!important;font-size:1.06rem!important;min-height:48px}
 </style>""",unsafe_allow_html=True)
 # Acceso con cuenta LOCAL. No acredita titularidad ni permite acceder a cuentas oficiales.
 if not st.session_state.get('entrada_activa', False):
@@ -268,9 +283,9 @@ with pg[1]:
             yaxis=dict(title='Porcentaje cubierto',range=[0,112],ticksuffix='%'),
             xaxis=dict(title=None,categoryorder='array',categoryarray=MESES),
             showlegend=False, height=415, margin=dict(l=25,r=15,t=60,b=30),
-            plot_bgcolor='#FFFFFF',paper_bgcolor='#FFFFFF',font=dict(color='#4D1B31',size=13))
-        fig.update_yaxes(showgrid=True,gridcolor='#F0E7E4')
-        st.plotly_chart(fig,use_container_width=True,config={'displayModeBar':False})
+            font=dict(size=13))
+        fig.update_yaxes(showgrid=True)
+        st.plotly_chart(fig, theme="streamlit",use_container_width=True,config={'displayModeBar':False})
         st.caption('Verde: cuota completa · Dorado: pago parcial · Vino: sin pago. Un 100 % significa que la cuota del mes quedó cubierta.')
     with vista2:
         faltantes = graf[graf['Faltante MXN'] > .005]
@@ -287,9 +302,9 @@ with pg[1]:
                 xaxis=dict(title=None,categoryorder='array',categoryarray=MESES),
                 yaxis=dict(title='MXN',range=[0,max(faltantes['Faltante MXN'])*1.25],tickprefix='$'),
                 height=400,showlegend=False,margin=dict(l=20,r=15,t=60,b=25),
-                plot_bgcolor='#FFFFFF',paper_bgcolor='#FFFFFF',font=dict(color='#4D1B31',size=13))
-            fig2.update_yaxes(showgrid=True,gridcolor='#F0E7E4')
-            st.plotly_chart(fig2,use_container_width=True,config={'displayModeBar':False})
+                font=dict(size=13))
+            fig2.update_yaxes(showgrid=True)
+            st.plotly_chart(fig2, theme="streamlit",use_container_width=True,config={'displayModeBar':False})
             st.caption('Solo aparecen los meses con una diferencia pendiente. No se modifica el Excel.')
     st.markdown('### Detalle de los pagos registrados')
     st.dataframe(pagos_id[['Mes','Esperado MXN','Pagado MXN','Diferencia MXN','Estado']],hide_index=True,use_container_width=True)
@@ -425,7 +440,7 @@ with pg[4]:
         mf['Ejercicio']=mf['Año'].astype(str)
         fig=px.line(mf,x='Mes #',y='Recuperación MXN',color='Ejercicio',markers=True)
         fig.update_xaxes(tickvals=list(range(1,13)),ticktext=MESES)
-        st.plotly_chart(fig,use_container_width=True)
+        st.plotly_chart(fig, theme="streamlit",use_container_width=True)
         st.dataframe(mf[['Año','Mes','Recuperación MXN']],hide_index=True,use_container_width=True)
         st.download_button('Descargar recuperación CSV',mf.to_csv(index=False).encode('utf-8-sig'),'recuperacion_invi.csv','text/csv')
     st.caption('La recuperación agregada institucional está disponible para 2020, 2021 y 2023. Los otros años corresponden a movimientos de práctica, que se muestran por separado.')
@@ -441,21 +456,21 @@ with pg[4]:
     subset_pm=resumen_pm[resumen_pm['Año'].isin(years_view)]
     if not subset_pm.empty:
         fm=px.line(subset_pm,x='Mes #',y='Cobertura %',color='Ejercicio',markers=True,
-                   color_discrete_sequence=['#70243D','#B17D35','#287A62','#A65E80','#417A9C'])
+                   color_discrete_sequence=['#B05A7B','#B17D35','#287A62','#A65E80','#417A9C'])
         fm.update_xaxes(tickvals=list(range(1,13)),ticktext=MESES)
         fm.update_layout(yaxis_title='Cuotas cubiertas (%)',xaxis_title=None,legend_title='Año')
-        st.plotly_chart(fm,use_container_width=True)
+        st.plotly_chart(fm, theme="streamlit",use_container_width=True)
         st.dataframe(subset_pm[['Año','Mes #','Programado','Pagado','Cobertura %']],hide_index=True,use_container_width=True)
 
 with pg[5]:
     st.subheader(f'Indicadores de cartera · {year}')
     d=m[m['Año']==year]; k=c[c['Año']==year]
     a,b,z=st.columns(3)
-    a.metric('Recuperación anual',mxn(d['Recuperación MXN'].sum()))
+    a.metric('Recuperación anual (millones MXN)',mxn_millones(d['Recuperación MXN'].sum()), help=mxn(d['Recuperación MXN'].sum()))
     b.metric('Acreditados reportados',f'{int(k["Acreditados"].sum()):,}')
-    z.metric('Monto de cartera',mxn(k['Monto cartera MXN'].sum()))
-    st.plotly_chart(px.bar(d,x='Mes',y='Recuperación MXN',title='Recuperación mensual registrada en el Excel',category_orders={'Mes':MESES}),use_container_width=True)
-    st.plotly_chart(px.bar(k,x='Programa',y='Monto cartera MXN',title='Monto por programa'),use_container_width=True)
+    z.metric('Monto de cartera (millones MXN)',mxn_millones(k['Monto cartera MXN'].sum()), help=mxn(k['Monto cartera MXN'].sum()))
+    st.plotly_chart(px.bar(d,x='Mes',y='Recuperación MXN',title='Recuperación mensual registrada en el Excel',category_orders={'Mes':MESES}), theme="streamlit",use_container_width=True)
+    st.plotly_chart(px.bar(k,x='Programa',y='Monto cartera MXN',title='Monto por programa'), theme="streamlit",use_container_width=True)
     st.dataframe(k[['Programa','Acreditados','Monto cartera MXN']],hide_index=True,use_container_width=True)
 with pg[6]:
     st.subheader('Análisis de recuperación institucional')
@@ -463,11 +478,11 @@ with pg[6]:
     d = m.copy().sort_values(['Año', 'Mes #'])
     d['Año visual'] = d['Año'].astype(str)
     fig = px.line(d, x='Mes #', y='Recuperación MXN', color='Año visual', markers=True,
-                  color_discrete_sequence=['#70243D', '#B17D35', '#287A62'])
+                  color_discrete_sequence=['#B05A7B', '#B17D35', '#287A62'])
     fig.update_xaxes(tickvals=list(range(1, 13)), ticktext=MESES)
     fig.update_layout(title='Recuperación mensual por ejercicio', xaxis_title=None,
                       yaxis_title='MXN', legend_title='Año', height=410)
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, theme="streamlit", use_container_width=True)
     st.caption('Los totales institucionales agregados no permiten determinar el comportamiento de pago de un acreditado individual.')
 
 with pg[7]:
@@ -518,14 +533,14 @@ with pg[7]:
             })
             graf = px.bar(annual, x='Año', y=['Abono a capital MXN', 'Interés MXN'],
                           title='Cómo se distribuyen sus pagos a lo largo del crédito', barmode='stack',
-                          color_discrete_sequence=['#70243D', '#C29A63'])
+                          color_discrete_sequence=['#B05A7B', '#C29A63'])
             graf.update_layout(legend_title='Concepto', yaxis_title='MXN', height=370)
-            st.plotly_chart(graf, use_container_width=True)
+            st.plotly_chart(graf, theme="streamlit", use_container_width=True)
             saldofig = px.line(annual, x='Año', y='Saldo pendiente MXN', markers=True,
                                title='Cómo disminuiría el saldo financiado')
-            saldofig.update_traces(line_color='#70243D')
+            saldofig.update_traces(line_color='#B05A7B')
             saldofig.update_layout(yaxis_title='MXN', height=325)
-            st.plotly_chart(saldofig, use_container_width=True)
+            st.plotly_chart(saldofig, theme="streamlit", use_container_width=True)
             with st.expander('Ver calendario completo de pagos'):
                 st.dataframe(detalle, use_container_width=True, hide_index=True)
                 st.download_button('Descargar tabla de pagos (CSV)',
