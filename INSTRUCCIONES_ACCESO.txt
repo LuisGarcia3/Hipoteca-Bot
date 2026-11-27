@@ -1,0 +1,17 @@
+HIPOTECABOT - ACCESO CON CORREO Y CONTRASEÑA
+
+1. Abrir Visual Studio Code en esta carpeta.
+2. En PowerShell, instalar dependencias con:
+   python -m pip install -r requirements.txt
+3. Ejecutar:
+   python -m streamlit run app.py
+4. En el portal elegir CREAR CUENTA la primera vez, ingresar correo,
+   contraseña exclusiva de al menos 10 caracteres y aceptar términos.
+5. Posteriormente, elegir INICIAR SESIÓN con la misma cuenta.
+
+Las cuentas se guardan SOLO en datos/usuarios_locales.sqlite3 de esta computadora.
+Las contraseñas se almacenan mediante hash PBKDF2-HMAC-SHA256 con sal aleatoria.
+No es una autenticación del INVI, ni debe publicarse con datos personales reales.
+No suba usuarios_locales.sqlite3 a GitHub ni comparta archivos de cuentas.
+
+Para Fish Audio configurar FISH_API_KEY en PowerShell antes de iniciar.

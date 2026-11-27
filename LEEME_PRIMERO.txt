@@ -1,0 +1,30 @@
+HIPOTECABOT INVI — ACTUALIZACIÓN CALCULADORA DE CRÉDITO
+====================================================
+
+CAMBIOS
+- La antigua pestaña «Modelo de pagos» se sustituye por «Calculadora de crédito».
+- Se elimina la pestaña «Escenarios»; la calculadora concentra el estudio de montos,
+  tasas, plazo, enganche y posibles descuentos hipotéticos.
+- Se eliminó el texto adicional junto al nombre de bienvenida.
+- El chatbot ahora comprende preguntas como «Si pido $300,000 a 15 años con
+  8 % anual, ¿cuánto pagaría?».
+- Se mantiene seguimiento, pagos de ejemplo, estadísticas agregadas y voz Fish Audio.
+
+CÓMO EJECUTAR EN WINDOWS / POWERSHELL
+1. Descomprime el ZIP y abre esta carpeta en VS Code.
+2. En Terminal:
+   python -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+3. Si usas Fish Audio en la misma terminal:
+   $env:FISH_API_KEY="TU_CLAVE_VIGENTE"
+4. Ejecuta:
+   .\.venv\Scripts\python.exe -m streamlit run app.py
+
+NOTAS IMPORTANTES
+La calculadora usa amortización con cuota fija y tasa nominal constante. Los valores
+introducidos, incluidos descuentos, son hipótesis y NO constituyen ofertas ni
+políticas oficiales de crédito del INVI. No se solicita ni almacena información
+bancaria real. El archivo Excel contiene estadísticas institucionales agregadas y
+separadamente historiales individuales generados para práctica; estos últimos no
+corresponden a deudas verificadas de personas. El módulo «Pagos» no cobra dinero.
+Las cifras institucionales deben contrastarse con los informes fuente.

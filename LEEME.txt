@@ -1,0 +1,38 @@
+HIPOTECABOT INVI PRO | CONSULTA DE PAGOS Y EXPEDIENTES DE PRÁCTICA
+==================================================================
+REQUISITOS
+Windows 10/11, Python 3.10+ y VS Code con terminal PowerShell.
+
+PRIMERA EJECUCIÓN (desde la carpeta que contiene app.py)
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run app.py
+
+SIGUIENTES EJECUCIONES
+.\.venv\Scripts\python.exe -m streamlit run app.py
+
+VOZ FISH AUDIO (OPCIONAL)
+$env:FISH_API_KEY="CLAVE_NUEVA_DE_FISH_AUDIO"
+.\.venv\Scripts\python.exe -m streamlit run app.py
+No comparta su API Key. gTTS también está disponible.
+
+QUÉ SE AÑADIÓ
+- Hoja CONSULTA CREDITOS: resumen verificable de los 300 expedientes
+  SIMULADOS y de sus 3,600 pagos de práctica.
+- Hoja GUIA HIPOTECABOT: definiciones y alcances.
+- Pestaña Mi expediente: cuota, pagos, meses incompletos y estado.
+- Chat especializado: ¿cuánto debo?, ¿cuánto he pagado?, ¿qué pagué en marzo?,
+  ¿cuántos atrasos llevo?, ¿cómo voy?, ¿quiero abonar? y preguntas consecutivas.
+- Pestaña Pagos: registro de abonos exclusivamente de práctica, temporal.
+- Conserva recuperación institucional agregada, análisis, escenarios y voz.
+
+IMPORTANTE
+Los identificadores SIM-AAAA-NNNN son datos ficticios. No se puede inferir
+ni consultar aquí el saldo REAL de alguien. El importe 'pendiente' es solamente
+la diferencia entre las 12 cuotas esperadas y pagadas del año de ejemplo,
+NO el saldo hipotecario, ni incluye intereses/recargos o pagos posteriores.
+Ningún abono de la aplicación mueve dinero o acredita pagos ante el INVI.
+Las hojas 'OFICIAL' se preservan por separado; coteje con los informes enlazados.
+El motor conversacional amplió sus reglas: NO es un nuevo modelo de IA entrenado
+con cuentas personales. Para saldos reales se requiere una integración autorizada
+con datos individuales y controles de acceso.

@@ -1,0 +1,14 @@
+ACTUALIZACIÓN DE PAGOS DE PRÁCTICA — 19 NOVIEMBRE 2026
+
+Se regeneraron de forma reproducible los 3,600 pagos mensuales de 300 expedientes sintéticos, variando la proporción mensual pagada (completa, parcial o sin pago).
+Se actualizaron las hojas SIM PAGOS, CONSULTA CREDITOS, SIM RESUMEN, DASHBOARD y SUPUESTOS para mantener coherencia entre registros, chatbot y gráficas.
+No se modificaron las hojas institucionales OFICIAL MESES, OFICIAL CARTERAS ni FUENTES.
+
+EJECUTAR (PowerShell, dentro de esta carpeta):
+  .\.venv\Scripts\python.exe -m streamlit run app.py
+
+Si no existe el entorno virtual:
+  python -m venv .venv
+  .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+NOTA: Los expedientes SIM son de práctica y NO reflejan pagos, saldos o deudas de acreditados reales. No se realizan cobros reales.

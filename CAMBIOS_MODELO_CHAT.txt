@@ -1,0 +1,12 @@
+HIPOTECABOT — MODELO DE COMPORTAMIENTO DE PAGOS Y CHAT AMPLIADO
+
+Se añadió pestaña «🏦 Modelo de pagos» para Analista/estudio, con regresión logística y bosque aleatorio, selección con validación 2021 usando 2020 como entrenamiento y evaluación final con registros sintéticos de 2023, tras entrenar con 2020–2021.
+
+Objetivo de clasificación: cuota de práctica incompleta en el mes SIGUIENTE; NO impago definitivo ni solvencia real. La etiqueta se crea sin usar datos del futuro en las variables y jamás se entrena con las hojas oficiales agregadas.
+
+Se compara el modelo con referencia de persistencia (si está incompleta en mes actual, pronostica incompleta en el siguiente). Se informa precisión, sensibilidad, F1, ROC-AUC, PR-AUC, Brier, matriz de confusión y calibración por rangos. Los datos 2023 se usan solo como evaluación final. No deben emplearse estos resultados para decisiones crediticias reales.
+
+Chat: se agregó ayuda para recargos, fechas, aclaraciones de pago, comparaciones de meses, organización de cuotas, cálculo de abonos registrados en la sesión y rachas. Nunca inventa condiciones contractuales ni valida pagos oficiales.
+
+Para ejecutar: python -m pip install -r requirements.txt && python -m streamlit run app.py
+La API de Fish Audio es opcional: configure FISH_API_KEY en la misma terminal sin publicar la clave.

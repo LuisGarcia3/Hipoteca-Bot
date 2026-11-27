@@ -1,0 +1,23 @@
+HIPOTECABOT - CHAT MÁS LIMPIO (NOVIEMBRE 2026)
+
+NOVEDADES
+- Se eliminaron los seis botones de preguntas prefijadas.
+- Conversación con mensajes de usuario y asistente, campo para escribir y estilo vino/crema.
+- Opciones de voz y micrófono dentro de un menú desplegable.
+- Nuevas respuestas: porcentaje cubierto, mes con mayor faltante, resumen de pagos,
+  diferencia pendiente de un mes, cálculo del atraso y saldo hipotético tras cubrir cuotas.
+- El chat conserva el historial de la sesión y se reinicia cuando cambia el expediente.
+- El conjunto de datos no cambió: 300 expedientes de práctica y 3600 pagos sintéticos,
+  más las cifras institucionales agregadas tal como aparecen en el Excel.
+
+EJECUCIÓN WINDOWS / POWERSHELL
+Abra la carpeta HipotecaBot_INVI_Real en VS Code y ejecute:
+
+python -m venv .venv
+.\\.venv\\Scripts\\python.exe -m pip install -r requirements.txt
+$env:FISH_API_KEY="TU_CLAVE_VIGENTE"
+.\\.venv\\Scripts\\python.exe -m streamlit run app.py
+
+No use el botón Run Python File, pues Streamlit requiere su servidor.
+No envíe contraseñas ni datos bancarios por el chat. La entrada con correo
+no autentica personas y los pagos de prueba no procesan dinero real.

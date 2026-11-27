@@ -1,0 +1,22 @@
+HIPOTECABOT INVI | EDICIÓN VINO Y CREMA · GRÁFICOS Y ENTRADA
+
+Esta actualización incluye:
+- Pantalla de entrada mediante correo de formato válido, SIN verificación ni autenticación real.
+- Saludo con un nombre ficticio aleatorio por visita; no se vincula a ninguna cuenta.
+- Gráficos de cobertura mensual y faltantes, con colores por estado.
+- Los valores y hojas del Excel permanecen intactos.
+- Consulta de expedientes sintéticos, chatbot, Fish Audio opcional, seguimiento oficial agregado y pagos de práctica.
+
+INSTALACIÓN (PowerShell Windows / VS Code)
+1. Abre la carpeta HipotecaBot_INVI_Real desde VS Code.
+2. En su terminal:
+   python -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+3. Si usas Fish Audio, configura una API Key VIGENTE:
+   $env:FISH_API_KEY="TU_NUEVA_API_KEY"
+4. Inicia la aplicación:
+   .\.venv\Scripts\python.exe -m streamlit run app.py
+5. Abre http://localhost:8501
+
+IMPORTANTE: el correo NO se verifica, no se persiste y no permite identificar al titular de una deuda. No introducir datos reales o contraseñas. Los expedientes proceden de las hojas SIM del Excel y no acreditan deudas reales; las cifras institucionales son agregadas.
+La sección Pagos NO procesa dinero ni genera comprobantes oficiales.
